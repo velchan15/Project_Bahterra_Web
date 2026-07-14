@@ -1,0 +1,76 @@
+<style>
+    body {
+        background-color: #ffffff; /* Warna latar belakang hitam */
+        color: #fff; /* Warna teks putih */
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 20px;
+    }
+
+    h2, h3 {
+        color: #FFA500; /* Warna oranye untuk judul */
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 20px;
+    }
+
+    th, td {
+        border: 1px solid #8B4513; /* Coklat untuk border */
+        padding: 10px;
+        text-align: left;
+    }
+
+    th {
+        background-color: #A0522D; /* Coklat muda untuk header */
+    }
+
+    tr:nth-child(even) {
+        background-color: #333; /* Warna latar belakang baris genap */
+    }
+
+    tr:nth-child(odd) {
+        background-color: #444; /* Warna latar belakang baris ganjil */
+    }
+
+    button {
+        background-color: #FFA500; /* Warna oranye untuk tombol */
+        color: #fff; /* Teks tombol berwarna putih */
+        border: none;
+        padding: 5px 10px;
+        cursor: pointer;
+        border-radius: 5px;
+    }
+
+    button:hover {
+        background-color: #FF8C00; /* Warna oranye lebih gelap saat hover */
+    }
+
+    form {
+        margin-top: 20px;
+    }
+
+    input {
+        margin: 5px;
+        padding: 10px;
+        border: 1px solid #8B4513; /* Coklat untuk border input */
+        border-radius: 5px;
+        width: calc(20% - 12px);
+    }
+</style>
+</head>
+<body >
+
+<div id="tambah-mata-kuliah-form">
+    <h3>Edit Mata Kuliah</h3>
+    <form id="jadwalForm" action="/edit-jadwal/<%= data.id %>" method="post">
+        <input type="text" value="<%= data.hari %>" id="hari" name="hari" placeholder="Hari">
+        <input type="text" value="<%= data.mata_kuliah %>" id="mata_kuliah" name="mata_kuliah" placeholder="Mata Kuliah">
+        <input type="text" value="<%= data.dosen %>" id="dosen" name="dosen" placeholder="Dosen">
+        <input type="text" value="<%= data.waktu %>" id="waktu" name="waktu" placeholder="Waktu">
+        <input type="text" value="<%= data.ruangan %>" id="ruangan" name="ruangan" placeholder="Ruangan">
+        <button type="submit">Update</button>
+    </form>
+</div>

@@ -1,0 +1,428 @@
+/********** Template CSS **********/
+#login-page {
+    background: url('/img/background2.jpg') no-repeat center center fixed;
+    background-size: cover;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#login-page .container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: rgba(255, 255, 255, 0);
+}
+
+.link-instagram {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.link-instagram img {
+    width: 24px;
+    height: 24px;
+}
+.link-instagram a {
+    color: black;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+@media (max-width: 576px) {
+    #login-form-container {
+        max-width: 90%;
+    }
+}
+
+:root {
+    --primary: #E88F2A;
+    --secondary: #FAF3EB;
+    --light: #FFFFFF;
+    --dark: #2B2825;
+}
+
+.font-secondary {
+    font-family: 'Pacifico', cursive;
+}
+
+h1,
+h2,
+.font-weight-bold {
+    font-weight: 700 !important;
+}
+
+h3,
+h4,
+.font-weight-semi-bold {
+    font-weight: 600 !important;
+}
+
+h5,
+h6,
+.font-weight-medium {
+    font-weight: 500 !important;
+}
+
+.btn {
+    font-family: 'Oswald', sans-serif;
+    font-weight: 600;
+    transition: .5s;
+}
+
+.btn-primary {
+    color: #FFFFFF;
+}
+
+.border-inner {
+    position: relative;
+}
+
+.border-inner * {
+    position: relative;
+    z-index: 1;
+}
+
+.border-inner::before {
+    position: absolute;
+    content: "";
+    top: 10px;
+    right: 10px;
+    bottom: 10px;
+    left: 10px;
+    background: none;
+    border: 1px solid var(--light);
+    z-index: 0;
+}
+
+.btn-square {
+    width: 40px;
+    height: 40px;
+}
+
+.btn-sm-square {
+    width: 30px;
+    height: 30px;
+}
+
+.btn-lg-square {
+    width: 50px;
+    height: 50px;
+}
+
+.btn-square,
+.btn-sm-square,
+.btn-lg-square {
+    padding-left: 0;
+    padding-right: 0;
+    text-align: center;
+}
+
+.back-to-top {
+    position: fixed;
+    display: none;
+    right: 30px;
+    bottom: 0;
+    border-radius: 0;
+    z-index: 99;
+}
+
+.navbar-dark .navbar-nav .nav-link {
+    font-family: 'Oswald', sans-serif;
+    padding: 30px 15px;
+    font-size: 18px;
+    font-weight: 500;
+    text-transform: uppercase;
+    color: var(--light);
+    outline: none;
+    transition: .5s;
+}
+
+.sticky-top.navbar-dark .navbar-nav .nav-link {
+    padding: 20px 15px;
+}
+
+.navbar-dark .navbar-nav .nav-link:hover,
+.navbar-dark .navbar-nav .nav-link.active {
+    color: var(--primary);
+}
+
+@media (max-width: 991.98px) {
+    .navbar-dark .navbar-nav .nav-link  {
+        padding: 10px 0;
+    }
+}
+
+.hero-header {
+    background: url(../img/background1.jpg) top right no-repeat;
+    background-size: cover;
+}
+
+.btn-play {
+    position: relative;
+    display: block;
+    box-sizing: content-box;
+    width: 16px;
+    height: 26px;
+    border-radius: 100%;
+    border: none;
+    outline: none !important;
+    padding: 18px 20px 20px 28px;
+    background: #FFFFFF;
+}
+
+.btn-play:before {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    left: 50%;
+    top: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    display: block;
+    width: 60px;
+    height: 60px;
+    background: #FFFFFF;
+    border-radius: 100%;
+    animation: pulse-border 1500ms ease-out infinite;
+}
+
+.btn-play:after {
+    content: "";
+    position: absolute;
+    z-index: 1;
+    left: 50%;
+    top: 50%;
+    transform: translateX(-50%) translateY(-50%);
+    display: block;
+    width: 60px;
+    height: 60px;
+    background: #FFFFFF;
+    border-radius: 100%;
+    transition: all 200ms;
+}
+
+.btn-play span {
+    display: block;
+    position: relative;
+    z-index: 3;
+    width: 0;
+    height: 0;
+    left: -1px;
+    border-left: 16px solid var(--primary);
+    border-top: 11px solid transparent;
+    border-bottom: 11px solid transparent;
+}
+
+@keyframes pulse-border {
+    0% {
+        transform: translateX(-50%) translateY(-50%) translateZ(0) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(-50%) translateY(-50%) translateZ(0) scale(2);
+        opacity: 0;
+    }
+}
+
+#videoModal .modal-dialog {
+    position: relative;
+    max-width: 800px;
+    margin: 60px auto 0 auto;
+}
+
+#videoModal .modal-body {
+    position: relative;
+    padding: 0px;
+}
+
+#videoModal .close {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    right: 0px;
+    top: -30px;
+    z-index: 999;
+    font-size: 30px;
+    font-weight: normal;
+    color: #FFFFFF;
+    background: #000000;
+    opacity: 1;
+}
+
+.section-title::before {
+    position: absolute;
+    content: "";
+    width: 60px;
+    height: 10px;
+    left: 50%;
+    bottom: 0;
+    margin-left: -30px;
+    background: var(--primary);
+}
+
+.section-title::after {
+    position: absolute;
+    content: "";
+    width: 180px;
+    height: 2px;
+    left: 50%;
+    bottom: 4px;
+    margin-left: -90px;
+    background: var(--primary);
+}
+
+.service::after,
+.bg-offer {
+    background: linear-gradient(rgba(43, 40, 37, .9), rgba(43, 40, 37, .9)), url(../img/offer.jpg) center center no-repeat;
+    background-size: cover;
+}
+
+/* Container grid */
+.testimonial-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 kolom */
+    grid-template-rows: auto; /* Tinggi baris akan mengikuti konten */
+    gap: 20px; /* Jarak antar card */
+    max-width: 1200px; /* Maksimum lebar container */
+    margin: 0 auto; /* Pusatkan container di layar */
+    padding: 20px;
+    background-color: #f8f9fa; /* Warna background container */
+}
+
+/* Setiap card */
+.testimonial-item {
+    background-color: #343a40; /* Warna solid untuk card */
+    color: #fff; /* Warna teks */
+    border-radius: 10px; /* Membulatkan sudut card */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Efek bayangan */
+    text-align: center; /* Teks rata tengah */
+    padding: 20px;
+    transition: transform 0.2s ease-in-out; /* Efek hover */
+}
+
+/* Gambar dalam card */
+.testimonial-item img {
+    width: 80px; /* Ukuran gambar */
+    height: 80px;
+    border-radius: 50%; /* Membuat gambar bulat */
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+
+/* Teks dalam card */
+.testimonial-item h4 {
+    margin: 10px 0;
+    font-size: 1.1em;
+}
+
+/* Efek hover */
+.testimonial-item:hover {
+    transform: scale(1.05); /* Card membesar sedikit saat dihover */
+}
+
+.testimonial-item img {
+    border-radius: 50%;
+    object-fit: cover;
+    transition: none;
+}
+
+.testimonial-item h4 {
+    margin-top: 15px;
+    transition: none;
+}
+
+.bg-img {
+    background: linear-gradient(rgba(43, 40, 37, .5), rgba(43, 40, 37, .5)), url(../img/bg.jpg) center center no-repeat;
+    background-size: cover;
+}
+
+.logout-section {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    padding: 10px;
+    border-radius: 5px;
+}
+
+.logout-btn {
+    background-color: #ff9800;
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.logout-btn:hover {
+    background-color: #e68900;
+}
+
+.tab-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.tab-content .tab-pane {
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.tab-content .tab-pane .col-lg-6 {
+    display: flex;
+    flex: 0 0 48%; /* Untuk membuat dua kolom, 48% agar ada jarak antar kolom */
+    box-sizing: border-box;
+}
+
+.tab-content .tab-pane .d-flex {
+    width: 100%;
+    background-color: #f8f9fa; /* Warna latar belakang kotak */
+    border: 1px solid #ddd; /* Border kotak */
+    border-radius: 8px;
+    overflow: hidden; /* Supaya konten tidak keluar dari kotak */
+    align-items: center;
+    min-height: 120px; /* Tinggi minimum untuk semua kotak */
+}
+
+.tab-content .tab-pane .img-fluid {
+    width: 150px;
+    height: 100%; /* Tinggi gambar mengikuti tinggi kotak */
+    object-fit: cover; /* Menjaga rasio gambar */
+}
+
+.tab-content .tab-pane h4 {
+    margin: 0;
+    padding: 10px;
+    color: #fff;
+    text-align: center;
+    background-color: #343a40; /* Warna latar belakang */
+}
+
+.tab-content .tab-pane .bg-secondary {
+    flex: 1; /* Memastikan area teks fleksibel */
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.tab-content .tab-pane .bg-secondary h5 {
+    margin: 0 0 5px;
+    color: #333;
+    font-size: 16px;
+}
+
+.tab-content .tab-pane .bg-secondary span {
+    color: #666;
+    font-size: 14px;
+}

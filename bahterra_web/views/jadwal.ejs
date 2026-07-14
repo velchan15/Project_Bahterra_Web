@@ -1,0 +1,63 @@
+<!-- Page Header Start -->
+<div class="container-fluid bg-dark bg-img p-5 mb-5">
+    <div class="row">
+        <div class="col-12 text-center">
+            <h1 class="display-4 text-uppercase text-white">Jadwal Mata Kuliah</h1>
+            <a href="">Jangan lupa diingat mata kuliahnya setiap hari ^.^</a>
+        </div>
+    </div>
+</div>
+<!-- Page Header End -->
+
+</head>
+<body >
+    <% if (user === 'sekretaris') { %>
+        <div id="tambah-mata-kuliah-form">
+            <h3>Tambah Mata Kuliah</h3>
+            <form id="jadwalForm" action="/create-jadwal" method="post">
+                <input type="text" id="hari" name="hari" placeholder="Hari">
+                <input type="text" id="mata_kuliah" name="mata_kuliah" placeholder="Mata Kuliah">
+                <input type="text" id="dosen" name="dosen" placeholder="Dosen">
+                <input type="text" id="waktu" name="waktu" placeholder="Waktu">
+                <input type="text" id="ruangan" name="ruangan" placeholder="Ruangan">
+                <button type="submit">Tambah</button>
+            </form>
+        </div>
+      <% } %>
+<table id="jadwalTable">
+<thead>
+    <tr>
+        <th>Hari</th>
+        <th>Mata Kuliah</th>
+        <th>Dosen</th>
+        <th>Waktu</th>
+        <th>Ruangan</th>
+        <% if (user === 'sekretaris') { %>
+            <th>Action</th>
+        <% } %>
+    </tr>
+</thead>
+<tbody id="jadwal-table-body">
+    <!-- Data akan ditambahkan di sini -->
+    <% data.forEach(jadwal => { %>
+        <tr>
+          <td><%= jadwal.hari %></td>
+          <td><%= jadwal.mata_kuliah %></td>
+          <td><%= jadwal.dosen %></td>
+          <td><%= jadwal.waktu %></td>
+          <td><%= jadwal.ruangan %></td>
+          <% if (user === 'sekretaris') { %>
+            <td>
+              <!-- <a href="/edit/<%= jadwal.id %>">Edit</a> -->
+              <form action="/edit-jadwal/<%= jadwal.id %>" method="get" style="display:inline;">
+                <button type="submit">Edit</button>
+              </form>
+              <form action="/delete-jadwal/<%= jadwal.id %>" method="POST" style="display:inline;">
+                <button type="submit">Delete</button>
+              </form>
+            </td>
+          <% } %>
+        </tr>
+    <% }) %>
+</tbody>
+</table>

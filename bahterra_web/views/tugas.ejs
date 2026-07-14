@@ -1,0 +1,74 @@
+
+    <!-- Page Header Start -->
+    <div class="container-fluid bg-dark bg-img p-5 mb-5">
+        <div class="row">
+            <div class="col-12 text-center">
+                <h1 class="display-4 text-uppercase text-white">TUGAS</h1>
+                <a href="">Read the assignment details carefully</a>
+            </div>
+        </div>
+    </div>
+    <!-- Page Header End -->
+
+
+    <!-- Tugas Start -->
+    <div class="container-fluid py-5">
+        <div class="container">
+            <div class="section-title position-relative text-center mx-auto mb-5 pb-3" style="max-width: 600px;">
+                <h2 class="text-primary font-secondary">Tugas</h2>
+                <h1 class="display-4 text-uppercase">Good luck with your assignments!!</h1>
+            </div>
+            <% if (user === 'sekretaris') { %>
+                <div id="tambah-tugas-kuliah-form" class="mb-3">
+                    <h3>Tambah Tugas</h3>
+                    <form id="jadwalForm" action="/create-tugas" method="post">
+                        <input type="text" id="judul" name="judul" placeholder="Judul">
+                        <input type="text" id="dosen" name="dosen" placeholder="Dosen">
+                        <input type="text" id="deskripsi" name="deskripsi" placeholder="Deskripsi">
+                        <button type="submit">Tambah</button>
+                    </form>
+                </div>
+            <% } %>
+            <div class="testimonial-item">
+                <% data.forEach(tugas => { %>
+                    <div class="testimonial-item bg-dark text-white border-inner p-4">                    
+                        <div class="d-flex align-items-center mb-3">
+                            <img class="img-fluid flex-shrink-0" src="/img/Pak_Ichwan.jfif" style="width: 60px; height: 60px;">
+                            <div class="ps-3">
+                                <h4 class="text-primary text-uppercase mb-1"><%= tugas.judul %></h4>
+                                <span><%= tugas.dosen %></span>
+                            </div>
+                        </div>
+                        <p id="description-1" ondblclick="editInline(1)"><%= tugas.deskripsi %></p>
+                        <% if (user === 'sekretaris') { %>
+                            <form action="/edit-tugas/<%= tugas.id %>" method="get" style="display:inline;">
+                                <button class="btn btn-primary mt-3" type="submit">Edit</button>
+                            </form>
+                            <form action="/delete-tugas/<%= tugas.id %>" method="POST" style="display:inline;">
+                                <button class="btn btn-danger mt-3" type="submit">Hapus</button>
+                            </form>
+                        <% } %>
+                    </div>
+                    <div class="testimonial-item bg-dark text-white border-inner p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <img class="img-fluid flex-shrink-0" src="/img/Pak_Ichwan.jfif" style="width: 60px; height: 60px;">
+                            <div class="ps-3">
+                                <h4 class="text-primary text-uppercase mb-1"><%= tugas.judul %></h4>
+                                <span><%= tugas.dosen %></span>
+                            </div>
+                        </div>
+                        <p id="description-1" ondblclick="editInline(1)"><%= tugas.deskripsi %></p>
+                        <% if (user === 'sekretaris') { %>
+                            <form action="/edit-tugas/<%= tugas.id %>" method="get" style="display:inline;">
+                                <button class="btn btn-primary mt-3" type="submit">Edit</button>
+                            </form>
+                            <form action="/delete-tugas/<%= tugas.id %>" method="POST" style="display:inline;">
+                                <button class="btn btn-danger mt-3" type="submit">Hapus</button>
+                            </form>
+                        <% } %>
+                    </div>
+                <% }) %>
+        </div>
+        
+    </div>
+    <!-- Tugas End -->
